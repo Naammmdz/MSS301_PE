@@ -40,6 +40,12 @@ curl -s https://start.spring.io/starter.tgz -d dependencies=gateway -d groupId=f
 > </dependency>
 > ```
 
+> [!IMPORTANT]
+> **TẠI SAO GATEWAY KHÔNG NÊN KHAI BÁO `data-jpa,sqlserver` DÙ ĐỀ CÓ GHI?**  
+> Đề thi dùng câu chữ mẫu (template) copy-paste cho cả 3 bài.  
+> **Gateway chỉ làm nhiệm vụ điều hướng Route (Port 8080 -> 8081/8082) và KHÔNG dùng CSDL.**  
+> Nếu bạn thêm `data-jpa` và `sqlserver` vào Gateway, khi bật app Gateway lên Spring Boot sẽ đòi kết nối DB và bị **CRASH LỖI** (`Failed to configure a DataSource`). Do đó, Gateway **CHỈ CẦN DUY NHẤT** dependency `gateway`!
+
 ---
 
 ### 1.2 Lệnh 1-Dòng tạo sạch sẽ tất cả Package (`common`, `config`, `controller`, `dto`, `entity`, `repository`, `service/impl`)
