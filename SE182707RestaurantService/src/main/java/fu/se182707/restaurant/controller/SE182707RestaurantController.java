@@ -4,11 +4,11 @@ import fu.se182707.restaurant.dto.ApiResponse;
 import fu.se182707.restaurant.dto.PageDTO;
 import fu.se182707.restaurant.dto.RestaurantDTO;
 import fu.se182707.restaurant.service.RestaurantService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,8 +19,7 @@ public class SE182707RestaurantController {
     private final RestaurantService restaurantService;
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<RestaurantDTO>> create(
-            @Validated(RestaurantDTO.Create.class) @RequestBody RestaurantDTO dto) {
+    public ResponseEntity<ApiResponse<RestaurantDTO>> create(@Valid @RequestBody RestaurantDTO dto) {
         RestaurantDTO created = restaurantService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Restaurant created successfully", created));
@@ -28,8 +27,7 @@ public class SE182707RestaurantController {
 
     @PutMapping(value = "/{restaurantId}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<RestaurantDTO>> update(@PathVariable Long restaurantId,
-                                                               @Validated(RestaurantDTO.Update.class)
-                                                               @RequestBody RestaurantDTO dto) {
+                                                               @Valid @RequestBody RestaurantDTO dto) {
         RestaurantDTO updated = restaurantService.update(restaurantId, dto);
         return ResponseEntity.ok(ApiResponse.success("Restaurant updated successfully", updated));
     }

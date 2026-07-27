@@ -7,15 +7,13 @@ import fu.se182707.restaurant.entity.Restaurant;
 import fu.se182707.restaurant.repository.CategoryRepository;
 import fu.se182707.restaurant.repository.RestaurantRepository;
 import fu.se182707.restaurant.service.RestaurantService;
-import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,13 +34,7 @@ public class RestaurantServiceImpl implements RestaurantService {
                 });
 
         Restaurant entity = new Restaurant();
-        entity.setName(dto.getName());
-        entity.setAddress(dto.getAddress());
-        entity.setOpenDate(dto.getOpenDate());
-        entity.setCategoryId(dto.getCategoryId());
-        entity.setPriceFrom(dto.getPriceFrom());
-        entity.setPriceTo(dto.getPriceTo());
-        entity.setPhone(dto.getPhone());
+        BeanUtils.copyProperties(dto, entity);
         entity.setOwnerName(dto.getOwner());
         entity.setStatus(StringUtils.hasText(dto.getStatus()) ? dto.getStatus() : "ACTIVE");
 
@@ -114,8 +106,7 @@ public class RestaurantServiceImpl implements RestaurantService {
             throw BusinessException.validationFailed("Invalid paging parameters");
         }
 
-        Specification<Restaurant> spec = buildSpecification(name, ownerName);
-        Page<Restaurant> result = restaurantRepository.findAll(spec, PageRequest.of(page, size));
+        Page<Restaurant> result = restaurantRepository.searchRestaurants(name, ownerName, PageRequest.of(page, size));
 
         List<RestaurantDTO> content = result.getContent().stream()
                 .map(this::toDTO)
@@ -132,38 +123,16 @@ public class RestaurantServiceImpl implements RestaurantService {
         );
     }
 
-    private Specification<Restaurant> buildSpecification(String name, String ownerName) {
-        return (root, query, cb) -> {
-            List<Predicate> predicates = new ArrayList<>();
-            if (StringUtils.hasText(name)) {
-                predicates.add(cb.like(cb.lower(root.get("name")), "%" + name.toLowerCase() + "%"));
-            }
-            if (StringUtils.hasText(ownerName)) {
-                predicates.add(cb.like(cb.lower(root.get("ownerName")), "%" + ownerName.toLowerCase() + "%"));
-            }
-            return cb.and(predicates.toArray(new Predicate[0]));
-        };
-    }
-
-
     private void validateCategory(Long categoryId) {
-        if (!categoryRepository.existsById(categoryId)) {
+        if (categoryId == null || !categoryRepository.existsById(categoryId)) {
             throw BusinessException.validationFailed("categoryId is not found");
         }
     }
 
     private RestaurantDTO toDTO(Restaurant entity) {
         RestaurantDTO dto = new RestaurantDTO();
-        dto.setRestaurantId(entity.getRestaurantId());
-        dto.setName(entity.getName());
+        BeanUtils.copyProperties(entity, dto);
         dto.setOwner(entity.getOwnerName());
-        dto.setPriceFrom(entity.getPriceFrom());
-        dto.setPriceTo(entity.getPriceTo());
-        dto.setPhone(entity.getPhone());
-        dto.setAddress(entity.getAddress());
-        dto.setOpenDate(entity.getOpenDate());
-        dto.setStatus(entity.getStatus());
-        dto.setCategoryId(entity.getCategoryId());
         return dto;
     }
 }

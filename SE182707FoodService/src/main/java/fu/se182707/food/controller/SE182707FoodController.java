@@ -5,11 +5,11 @@ import fu.se182707.food.dto.FoodDTO;
 import fu.se182707.food.dto.FoodListDTO;
 import fu.se182707.food.dto.FoodResponseDTO;
 import fu.se182707.food.service.FoodService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,17 +20,15 @@ public class SE182707FoodController {
     private final FoodService foodService;
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<FoodDTO>> create(
-            @Validated(FoodDTO.Create.class) @RequestBody FoodDTO dto) {
+    public ResponseEntity<ApiResponse<FoodDTO>> create(@Valid @RequestBody FoodDTO dto) {
         FoodDTO created = foodService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Food created successfully", created));
     }
 
     @PutMapping(value = "/{foodId}", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<FoodDTO>> update(
-            @PathVariable Long foodId,
-            @Validated(FoodDTO.Update.class) @RequestBody FoodDTO dto) {
+    public ResponseEntity<ApiResponse<FoodDTO>> update(@PathVariable Long foodId,
+                                                         @Valid @RequestBody FoodDTO dto) {
         FoodDTO updated = foodService.update(foodId, dto);
         return ResponseEntity.ok(ApiResponse.success("Food updated successfully", updated));
     }
