@@ -182,6 +182,69 @@ public class CorsConfig implements WebMvcConfigurer {
 
 ---
 
+## 7. `RouteConfig.java` (Copy thẳng vào `FoodyGateway/config` để hiển thị full Swagger cho cả 2 Service)
+```java
+package fu.se182707.gateway.config; // 👈 Chỉ đổi tên package này khi thi
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.function.RouterFunction;
+import org.springframework.web.servlet.function.ServerResponse;
+
+import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.stripPrefix;
+import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.uri;
+import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
+import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
+import static org.springframework.cloud.gateway.server.mvc.predicate.GatewayRequestPredicates.path;
+
+@Configuration
+public class RouteConfig {
+
+    @Value("${restaurant.service.url:http://localhost:8081}")
+    private String restaurantServiceUrl;
+
+    @Value("${food.service.url:http://localhost:8082}")
+    private String foodServiceUrl;
+
+    @Bean
+    public RouterFunction<ServerResponse> restaurantRoutes() {
+        return route("restaurant-service")
+                .route(path("/api/restaurants/**", "/api/categories/**"), http())
+                .before(uri(restaurantServiceUrl))
+                .build();
+    }
+
+    @Bean
+    public RouterFunction<ServerResponse> foodRoutes() {
+        return route("food-service")
+                .route(path("/api/foods/**"), http())
+                .before(uri(foodServiceUrl))
+                .build();
+    }
+
+    @Bean
+    public RouterFunction<ServerResponse> restaurantOpenApiRoute() {
+        return route("restaurant-openapi")
+                .route(path("/restaurant-service/v3/api-docs/**"), http())
+                .before(stripPrefix(1))
+                .before(uri(restaurantServiceUrl))
+                .build();
+    }
+
+    @Bean
+    public RouterFunction<ServerResponse> foodOpenApiRoute() {
+        return route("food-openapi")
+                .route(path("/food-service/v3/api-docs/**"), http())
+                .before(stripPrefix(1))
+                .before(uri(foodServiceUrl))
+                .build();
+    }
+}
+```
+
+---
+
 ### 💡 TẠI SAO BỘ CODE NÀY NGUYÊN BẢN 100% KHÔNG CẦN SỬA MỘT CHỮ NÀO?
 1. **Không chứa tên Entity cụ thể**: Đã chuyển dùng Generic `<T>` cho `ApiResponse` và `PageDTO`.
 2. **Không chứa logic riêng biệt**: Tất cả mã status `1, 2, 3, 4, 0` và luồng bắt Exception được tự động hóa cho mọi loại đề thi (Department, Restaurant, Store,...).
