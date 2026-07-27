@@ -101,8 +101,15 @@ restaurant.service.url=http://localhost:8081
 ```properties
 spring.application.name=SE182707FoodyGateway
 server.port=8080
-restaurant.service.url=http://localhost:8081
-food.service.url=http://localhost:8082
+
+# Gateway Property Routing (Cấu hình Route trực tiếp trong file properties - Không cần gõ class Java!)
+spring.cloud.gateway.routes[0].id=restaurant-service
+spring.cloud.gateway.routes[0].uri=http://localhost:8081
+spring.cloud.gateway.routes[0].predicates[0]=Path=/api/restaurants/**,/api/categories/**
+
+spring.cloud.gateway.routes[1].id=food-service
+spring.cloud.gateway.routes[1].uri=http://localhost:8082
+spring.cloud.gateway.routes[1].predicates[0]=Path=/api/foods/**
 ```
 
 ---
@@ -287,46 +294,19 @@ public interface RestaurantClient {
 
 ## 🌐 BƯỚC 5: CODE FOODY GATEWAY (PORT 8080)
 
-### 1. `RouteConfig.java` (`config/RouteConfig.java`)
-```java
-package fu.se182707.gateway.config;
+### 1. Cấu hình Route siêu tốc qua `application.properties` (BỎ HẲN CLASS JAVA)
+Không cần tạo class Java `RouteConfig.java`, chỉ cần khai báo trực tiếp trong `application.properties`:
+```properties
+spring.application.name=SE182707FoodyGateway
+server.port=8080
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.function.RouterFunction;
-import org.springframework.web.servlet.function.ServerResponse;
+spring.cloud.gateway.routes[0].id=restaurant-service
+spring.cloud.gateway.routes[0].uri=http://localhost:8081
+spring.cloud.gateway.routes[0].predicates[0]=Path=/api/restaurants/**,/api/categories/**
 
-import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
-import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
-import static org.springframework.cloud.gateway.server.mvc.predicate.GatewayRequestPredicates.path;
-import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.uri;
-
-@Configuration
-public class RouteConfig {
-
-    @Value("${restaurant.service.url}")
-    private String restaurantServiceUrl;
-
-    @Value("${food.service.url}")
-    private String foodServiceUrl;
-
-    @Bean
-    public RouterFunction<ServerResponse> restaurantRoutes() {
-        return route("restaurant-service")
-                .route(path("/api/restaurants/**", "/api/categories/**"), http())
-                .before(uri(restaurantServiceUrl))
-                .build();
-    }
-
-    @Bean
-    public RouterFunction<ServerResponse> foodRoutes() {
-        return route("food-service")
-                .route(path("/api/foods/**"), http())
-                .before(uri(foodServiceUrl))
-                .build();
-    }
-}
+spring.cloud.gateway.routes[1].id=food-service
+spring.cloud.gateway.routes[1].uri=http://localhost:8082
+spring.cloud.gateway.routes[1].predicates[0]=Path=/api/foods/**
 ```
 
 ### 2. `CorsConfig.java` (`config/CorsConfig.java`)
