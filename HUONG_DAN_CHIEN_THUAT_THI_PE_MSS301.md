@@ -19,13 +19,13 @@
 # Thay SE182707 thành MSSV của bạn (chữ hoa ở tên Service, chữ thường ở Package)
 
 # 1. Restaurant Service (Port 8081)
-curl -s https://start.spring.io/starter.tgz -d dependencies=web,data-jpa,sqlserver,lombok,validation -d groupId=fu.se182707 -d artifactId=SE182707RestaurantService -d packageName=fu.se182707.restaurant -d javaVersion=21 | tar -xzvf -
+curl -s https://start.spring.io/starter.tgz -d dependencies=web,data-jpa,sqlserver,lombok,validation,cloud-feign -d groupId=fu.se182707 -d artifactId=SE182707RestaurantService -d packageName=fu.se182707.restaurant -d javaVersion=21 | tar -xzvf -
 
-# 2. Food Service (Port 8082 - Có thêm OpenFeign)
+# 2. Food Service (Port 8082)
 curl -s https://start.spring.io/starter.tgz -d dependencies=web,data-jpa,sqlserver,lombok,validation,cloud-feign -d groupId=fu.se182707 -d artifactId=SE182707FoodService -d packageName=fu.se182707.food -d javaVersion=21 | tar -xzvf -
 
 # 3. Foody Gateway (Port 8080)
-curl -s https://start.spring.io/starter.tgz -d dependencies=gateway -d groupId=fu.se182707 -d artifactId=SE182707FoodyGateway -d packageName=fu.se182707.gateway -d javaVersion=21 | tar -xzvf -
+curl -s https://start.spring.io/starter.tgz -d dependencies=gateway-mvc,cloud-feign,data-jpa,sqlserver -d groupId=fu.se182707 -d artifactId=SE182707FoodyGateway -d packageName=fu.se182707.gateway -d javaVersion=21 | tar -xzvf -
 ```
 
 > [!NOTE]
