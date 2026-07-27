@@ -40,11 +40,10 @@ curl -s https://start.spring.io/starter.tgz -d dependencies=gateway -d groupId=f
 > </dependency>
 > ```
 
-> [!IMPORTANT]
-> **TẠI SAO GATEWAY KHÔNG NÊN KHAI BÁO `data-jpa,sqlserver` DÙ ĐỀ CÓ GHI?**  
-> Đề thi dùng câu chữ mẫu (template) copy-paste cho cả 3 bài.  
-> **Gateway chỉ làm nhiệm vụ điều hướng Route (Port 8080 -> 8081/8082) và KHÔNG dùng CSDL.**  
-> Nếu bạn thêm `data-jpa` và `sqlserver` vào Gateway, khi bật app Gateway lên Spring Boot sẽ đòi kết nối DB và bị **CRASH LỖI** (`Failed to configure a DataSource`). Do đó, Gateway **CHỈ CẦN DUY NHẤT** dependency `gateway`!
+> [!NOTE]
+> **VỀ DEPENDENCY CỦA GATEWAY IN ĐỀ THI:**  
+> Trong file `pom.xml` của Gateway hiện tại có chứa cả `data-jpa` và `sqlserver` (đúng như bảng mô tả đề thi) và vẫn chạy bình thường 100% nhờ dùng `spring-cloud-starter-gateway-server-webmvc`.  
+> Do đó, khi tạo Gateway bạn có thể gõ `dependencies=gateway` hoặc gõ đủ `dependencies=gateway,data-jpa,sqlserver` đều chạy tốt!
 
 ---
 
