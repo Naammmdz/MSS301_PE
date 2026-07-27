@@ -28,6 +28,18 @@ curl -s https://start.spring.io/starter.tgz -d dependencies=web,data-jpa,sqlserv
 curl -s https://start.spring.io/starter.tgz -d dependencies=gateway -d groupId=fu.se182707 -d artifactId=SE182707FoodyGateway -d packageName=fu.se182707.gateway -d javaVersion=21 | tar -xzvf -
 ```
 
+> [!NOTE]
+> **TẠI SAO LÚC INIT BẰNG CURL KHÔNG CÓ SWAGGER / OPENAPI?**  
+> Vì **Springdoc OpenAPI** (`springdoc-openapi-starter-webmvc-ui`) là thư viện của bên thứ 3 (không thuộc dự án chính chủ Spring/VMware), nên trang `start.spring.io` không có keyword tạo sẵn.  
+> Để có Swagger UI (`http://localhost:8081/swagger-ui.html`), bạn chỉ cần dán 5 dòng này vào thẻ `<dependencies>` trong file `pom.xml`:
+> ```xml
+> <dependency>
+>     <groupId>org.springdoc</groupId>
+>     <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+>     <version>2.8.5</version>
+> </dependency>
+> ```
+
 ---
 
 ### 1.2 Lệnh 1-Dòng tạo sạch sẽ tất cả Package (`common`, `config`, `controller`, `dto`, `entity`, `repository`, `service/impl`)
