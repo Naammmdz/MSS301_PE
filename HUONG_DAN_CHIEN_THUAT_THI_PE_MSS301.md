@@ -19,24 +19,24 @@
 # Thay SE182707 thành MSSV của bạn (chữ hoa ở tên Service, chữ thường ở Package)
 
 # 1. Restaurant Service (Port 8081)
-curl -s https://start.spring.io/starter.tgz -d dependencies=web,data-jpa,sqlserver,lombok,validation -d groupId=fu.se182707 -d artifactId=SE182707RestaurantService -d packageName=fu.se182707.restaurant -d javaVersion=21 | tar -xzvf -
+curl -s https://start.spring.io/starter.tgz -d bootVersion=3.5.11 -d dependencies=web,data-jpa,sqlserver,lombok,validation -d groupId=fu.se182707 -d artifactId=SE182707RestaurantService -d packageName=fu.se182707.restaurant -d javaVersion=21 | tar -xzvf -
 
 # 2. Food Service (Port 8082 - Có thêm OpenFeign)
-curl -s https://start.spring.io/starter.tgz -d dependencies=web,data-jpa,sqlserver,lombok,validation,cloud-feign -d groupId=fu.se182707 -d artifactId=SE182707FoodService -d packageName=fu.se182707.food -d javaVersion=21 | tar -xzvf -
+curl -s https://start.spring.io/starter.tgz -d bootVersion=3.5.11 -d dependencies=web,data-jpa,sqlserver,lombok,validation,cloud-feign -d groupId=fu.se182707 -d artifactId=SE182707FoodService -d packageName=fu.se182707.food -d javaVersion=21 | tar -xzvf -
 
 # 3. Foody Gateway (Port 8080)
-curl -s https://start.spring.io/starter.tgz -d dependencies=cloud-gateway,cloud-feign,data-jpa,sqlserver -d groupId=fu.se182707 -d artifactId=SE182707FoodyGateway -d packageName=fu.se182707.gateway -d javaVersion=21 | tar -xzvf -
+curl -s https://start.spring.io/starter.tgz -d bootVersion=3.5.11 -d dependencies=cloud-gateway,cloud-feign,data-jpa,sqlserver -d groupId=fu.se182707 -d artifactId=SE182707FoodyGateway -d packageName=fu.se182707.gateway -d javaVersion=21 | tar -xzvf -
 ```
 
 > [!NOTE]
 > **TẠI SAO LÚC INIT BẰNG CURL KHÔNG CÓ SWAGGER / OPENAPI?**  
 > Vì **Springdoc OpenAPI** (`springdoc-openapi-starter-webmvc-ui`) là thư viện của bên thứ 3 (không thuộc dự án chính chủ Spring/VMware), nên trang `start.spring.io` không có keyword tạo sẵn.  
-> Để có Swagger UI (`http://localhost:8081/swagger-ui.html`), bạn chỉ cần dán 5 dòng này vào thẻ `<dependencies>` trong file `pom.xml`:
+> Để có Swagger UI (`http://localhost:8081/swagger-ui.html`), bạn chỉ cần dán 5 dòng này (phiên bản chuẩn `2.8.17` của bài mẫu) vào thẻ `<dependencies>` trong file `pom.xml`:
 > ```xml
 > <dependency>
 >     <groupId>org.springdoc</groupId>
 >     <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
->     <version>2.8.5</version>
+>     <version>2.8.17</version>
 > </dependency>
 > ```
 
